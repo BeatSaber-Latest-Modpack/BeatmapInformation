@@ -16,6 +16,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VRUIControls;
@@ -194,6 +195,39 @@ namespace BeatmapInformation.Views
             get => this.songKeyActive_;
 
             set => this.SetProperty(ref this.songKeyActive_, value);
+        }
+
+        /// <summary>アーティスト名 を取得、設定</summary>
+        private string _songArtist;
+        [UIValue("song-artist")]
+        /// <summary>アーティスト名 を取得、設定</summary>
+        public string SongArtist
+        {
+            get => this._songArtist ?? "";
+
+            set => this.SetProperty(ref this._songArtist, value);
+        }
+
+        /// <summary>アーティスト名フォントサイズ を取得、設定</summary>
+        private float _songArtistFontSize;
+        [UIValue("song-artist-fontsize")]
+        /// <summary>アーティスト名フォントサイズ を取得、設定</summary>
+        public float SongArtistFontSize
+        {
+            get => this._songArtistFontSize;
+
+            set => this.SetProperty(ref this._songArtistFontSize, value);
+        }
+
+        /// <summary>アーティスト名の文字色 を取得、設定</summary>
+        private string _songArtistColor = "#888888FF";
+        [UIValue("song-artist-color")]
+        /// <summary>アーティスト名の文字色 を取得、設定</summary>
+        public string SongArtistColor
+        {
+            get => this._songArtistColor;
+
+            set => this.SetProperty(ref this._songArtistColor, value);
         }
 
         /// <summary>曲作者 を取得、設定</summary>
@@ -514,6 +548,138 @@ namespace BeatmapInformation.Views
 
             set => this.SetProperty(ref this._textAncherMaxY, value);
         }
+
+        /// <summary>曲名の文字色 を取得、設定</summary>
+        private string _songNameColor = "#FFFFFFFF";
+        [UIValue("song-name-color")]
+        /// <summary>曲名の文字色 を取得、設定</summary>
+        public string SongNameColor
+        {
+            get => this._songNameColor;
+
+            set => this.SetProperty(ref this._songNameColor, value);
+        }
+
+        /// <summary>サブタイトルの文字色 を取得、設定</summary>
+        private string _songSubNameColor = "#FFFFFFFF";
+        [UIValue("song-sub-name-color")]
+        /// <summary>サブタイトルの文字色 を取得、設定</summary>
+        public string SongSubNameColor
+        {
+            get => this._songSubNameColor;
+
+            set => this.SetProperty(ref this._songSubNameColor, value);
+        }
+
+        /// <summary>作者名の文字色 を取得、設定</summary>
+        private string _songAuthorColor = "#888888FF";
+        [UIValue("song-author-color")]
+        /// <summary>作者名の文字色 を取得、設定</summary>
+        public string SongAuthorColor
+        {
+            get => this._songAuthorColor;
+
+            set => this.SetProperty(ref this._songAuthorColor, value);
+        }
+
+        /// <summary>BSRキーの文字色 を取得、設定</summary>
+        private string _songKeyColor = "#FFFFFFFF";
+        [UIValue("song-key-color")]
+        /// <summary>BSRキーの文字色 を取得、設定</summary>
+        public string SongKeyColor
+        {
+            get => this._songKeyColor;
+
+            set => this.SetProperty(ref this._songKeyColor, value);
+        }
+
+        /// <summary>難易度の文字色 を取得、設定</summary>
+        private string _difficulityColor = "#000000FF";
+        [UIValue("difficulity-color")]
+        /// <summary>難易度の文字色 を取得、設定</summary>
+        public string DifficulityColor
+        {
+            get => this._difficulityColor;
+
+            set => this.SetProperty(ref this._difficulityColor, value);
+        }
+
+        /// <summary>難易度の背景色 を取得、設定</summary>
+        private string _difficulityBackgroundColor = "#FFFFFFFF";
+        [UIValue("difficulity-bg-color")]
+        /// <summary>難易度の背景色 を取得、設定</summary>
+        public string DifficulityBackgroundColor
+        {
+            get => this._difficulityBackgroundColor;
+
+            set => this.SetProperty(ref this._difficulityBackgroundColor, value);
+        }
+
+        /// <summary>曲時間の文字色 を取得、設定</summary>
+        private string _songtimeTextColor = "#FFFFFFFF";
+        [UIValue("songtime-text-color")]
+        /// <summary>曲時間の文字色 を取得、設定</summary>
+        public string SongtimeTextColor
+        {
+            get => this._songtimeTextColor;
+
+            set => this.SetProperty(ref this._songtimeTextColor, value);
+        }
+
+        /// <summary>曲時間リングの色 を取得、設定</summary>
+        private string _songtimeRingColor = "#FFFFFFFF";
+        [UIValue("songtime-ring-color")]
+        /// <summary>曲時間リングの色 を取得、設定</summary>
+        public string SongtimeRingColor
+        {
+            get => this._songtimeRingColor;
+
+            set => this.SetProperty(ref this._songtimeRingColor, value);
+        }
+
+        /// <summary>スコアの文字色 を取得、設定</summary>
+        private string _scoreColor = "#FFFFFFFF";
+        [UIValue("score-color")]
+        /// <summary>スコアの文字色 を取得、設定</summary>
+        public string ScoreColor
+        {
+            get => this._scoreColor;
+
+            set => this.SetProperty(ref this._scoreColor, value);
+        }
+
+        /// <summary>コンボの文字色 を取得、設定</summary>
+        private string _comboColor = "#FFFFFFFF";
+        [UIValue("combo-color")]
+        /// <summary>コンボの文字色 を取得、設定</summary>
+        public string ComboColor
+        {
+            get => this._comboColor;
+
+            set => this.SetProperty(ref this._comboColor, value);
+        }
+
+        /// <summary>精度の文字色 を取得、設定</summary>
+        private string _seidoColor = "#FFFFFFFF";
+        [UIValue("seido-color")]
+        /// <summary>精度の文字色 を取得、設定</summary>
+        public string SeidoColor
+        {
+            get => this._seidoColor;
+
+            set => this.SetProperty(ref this._seidoColor, value);
+        }
+
+        /// <summary>ランクの文字色 を取得、設定</summary>
+        private string _rankColor = "#FFFFFFFF";
+        [UIValue("rank-color")]
+        /// <summary>ランクの文字色 を取得、設定</summary>
+        public string RankColor
+        {
+            get => this._rankColor;
+
+            set => this.SetProperty(ref this._rankColor, value);
+        }
         public FloatingScreen InformationScreen { get; set; }
         #endregion
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
@@ -523,7 +689,7 @@ namespace BeatmapInformation.Views
             // デバッグ中はBSML再読み込みを頻繁に行うのでカバー画像再読み込みしないと不便だけどリリースするときには消して何ら問題ない
 #if DEBUG
             if (Input.GetKeyDown(KeyCode.Q)) {
-                HMMainThreadDispatcher.instance.Enqueue(this.SetCover(this._coverSprite));
+                MainThreadInvoker.Instance.Enqueue(this.SetCover(this._coverSprite));
             }
 #endif
             this.UpdateSongTime();
@@ -588,6 +754,12 @@ namespace BeatmapInformation.Views
             }
             this._profile = entity;
             this._profile.PropertyChanged += this.OnProfile_PropertyChanged;
+            if (this.InformationScreen != null) {
+                this.InformationScreen.HandleGrabbed -= this.OnHandleGrabbed;
+                this.InformationScreen.HandleReleased -= this.OnHandleReleased;
+                this.InformationScreen.HandleGrabbed += this.OnHandleGrabbed;
+                this.InformationScreen.HandleReleased += this.OnHandleReleased;
+            }
             this._audioSpectrum.UpdatedRawSpectums += this.OnUpdatedRawSpectums;
             this._scoreController.scoreDidChangeEvent += this.OnScoreDidChangeEvent;
             this._comboController.comboDidChangeEvent += this.OnComboDidChangeEvent;
@@ -669,6 +841,9 @@ namespace BeatmapInformation.Views
                 if (this._isUpdateSongKey) {
                     this.SongKey = this._textFormatter.Convert(this._profile?.SongKeyFormat, entity);
                 }
+                if (this._isUpdateSongArtist) {
+                    this.SongArtist = this._textFormatter.Convert(this._profile?.SongArtistFormat, entity);
+                }
                 if (this._isUpdateSongAuthorName) {
                     this.SongAuthor = this._textFormatter.Convert(this._profile?.SongAuthorNameFormat, entity);
                 }
@@ -699,7 +874,7 @@ namespace BeatmapInformation.Views
         {
             yield return new WaitWhile(() => this._cover == null || !this._cover);
             this._cover.sprite = beatmapCover;
-            if (this._profile != null && this._profile.SongTimerVisible) {
+            if (this._profile != null) {
                 this._cover.color = new Color(this._cover.color.r, this._cover.color.g, this._cover.color.b, this._profile.CoverAlpha);
             }
             this.CreateTimeCanvas();
@@ -882,10 +1057,15 @@ namespace BeatmapInformation.Views
             this.SongtimeTextFontSize = p.SongTimeTextFontSize;
 
             this.TextSpaceHeight = p.TextSpaceHeight;
-            this.TextSpaceWidth = 200f - p.CoverSize;
+            this.TextSpaceWidth = p.SongNameWidth + SONG_NAME_PAD_LEFT;
 
             this.SongNameFontSize = p.SongNameFontSize;
+            MainThreadInvoker.Instance.Enqueue(this.LimitSongNameLines());
+            MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songSubNameText));
+            MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songArtistText));
+            MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songAuthorText));
             this.SongSubNameFontSIze = p.SongSubNameFontSize;
+            this.SongArtistFontSize = p.SongArtistFontSize;
             this.SongAuthorFontsize = p.SongAuthorNameFontSize;
 
             this.SongKeyActive = p.SongKeyVisible;
@@ -911,6 +1091,20 @@ namespace BeatmapInformation.Views
             this.RankTextSpacing = p.RankTextSpacing;
 
             this.AudioSpectromVisible = p.AudioSpectrumVisible;
+
+            this.SongNameColor = p.SongNameColor;
+            this.SongSubNameColor = p.SongSubNameColor;
+            this.SongArtistColor = p.SongArtistColor;
+            this.SongAuthorColor = p.SongAuthorNameColor;
+            this.SongKeyColor = p.SongKeyColor;
+            this.DifficulityColor = p.DifficurityColor;
+            this.DifficulityBackgroundColor = p.DifficurityBackgroundColor;
+            this.SongtimeTextColor = p.SongTimeTextColor;
+            this.SongtimeRingColor = p.SongTimeRingColor;
+            this.ScoreColor = p.ScoreColor;
+            this.ComboColor = p.ComboColor;
+            this.SeidoColor = p.AccColor;
+            this.RankColor = p.RankColor;
 
             this.BGAncherMinX = p.AncherMinX;
             this.BGAncherMaxX = p.AncherMaxX;
@@ -939,11 +1133,13 @@ namespace BeatmapInformation.Views
                     if (!p.OverlayMode && p.ChangeScale) {
                         this.InformationScreen.transform.localScale = Vector3.one * p.ScreenScale;
                     }
+                    this.FitScreenToContent(p);
                 }
                 yield return new WaitWhile(() => !this._initialized);
                 this._isUpdateSongName = true;
                 this._isUpdateSongSubName = true;
                 this._isUpdateSongKey = true;
+                this._isUpdateSongArtist = true;
                 this._isUpdateSongAuthorName = true;
                 this._isUpdateDifficurity = true;
                 this._isUpdateScore = true;
@@ -954,6 +1150,7 @@ namespace BeatmapInformation.Views
                 this._isUpdateSongName = this.CheckUpdateTarget(p.SongNameFormat);
                 this._isUpdateSongSubName = this.CheckUpdateTarget(p.SongSubNameFormat);
                 this._isUpdateSongKey = this.CheckUpdateTarget(p.SongKeyFormat);
+                this._isUpdateSongArtist = this.CheckUpdateTarget(p.SongArtistFormat);
                 this._isUpdateSongAuthorName = this.CheckUpdateTarget(p.SongAuthorNameFormat);
                 this._isUpdateDifficurity = this.CheckUpdateTarget(p.DifficurityFormat);
                 this._isUpdateScore = this.CheckUpdateTarget(p.ScoreFormat);
@@ -981,6 +1178,7 @@ namespace BeatmapInformation.Views
                 this._profile.ScreenRotY = rot.y;
                 this._profile.ScreenRotZ = rot.z;
             }
+            this._profile.Save();
         }
         private void OnHandleGrabbed(object sender, FloatingScreenHandleEventArgs e)
         {
@@ -1037,7 +1235,155 @@ namespace BeatmapInformation.Views
             MainThreadInvoker.Instance.Enqueue(() =>
             {
                 this.NotifyPropertyChanged(propertyName);
+                if (propertyName == nameof(this.SongName) || propertyName == nameof(this.SongNameFontSize) || propertyName == nameof(this.TextSpaceWidth)) {
+                    MainThreadInvoker.Instance.Enqueue(this.LimitSongNameLines());
+                }
+                else if (propertyName == nameof(this.SongSubName) || propertyName == nameof(this.SongSubNameFontSIze)) {
+                    MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songSubNameText));
+                }
+                else if (propertyName == nameof(this.SongArtist) || propertyName == nameof(this.SongArtistFontSize)) {
+                    MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songArtistText));
+                }
+                else if (propertyName == nameof(this.SongAuthor) || propertyName == nameof(this.SongAuthorFontsize)) {
+                    MainThreadInvoker.Instance.Enqueue(this.FitTextToInk(this._songAuthorText));
+                }
             });
+        }
+
+        /// <summary>
+        /// フォントの行の上下には余白があり、その大きさはフォントサイズで変わるので、行間がテキストごとに揃わない。
+        /// テキスト欄を実際の文字の上端から下端までに縮め、行間を spacing の値だけにします。
+        /// 縮めた分は負のマージンにするので、文字の描画位置と省略判定に使われる領域は変わりません。
+        /// テキストは上揃え・マージン無しで ForceMeshUpdate 済みであること。
+        /// </summary>
+        /// <param name="boxHeight">縮める前のテキスト欄の高さ</param>
+        /// <param name="maxLines">表示される最大行数</param>
+        /// <returns>縮めた後の高さ</returns>
+        private static float FitBoxToInk(TextMeshProUGUI text, float boxHeight, int maxLines)
+        {
+            var textInfo = text.textInfo;
+            var lineCount = Mathf.Min(textInfo.lineCount, maxLines);
+            var inkTop = float.MinValue;
+            var inkBottom = float.MaxValue;
+            for (var line = 0; line < lineCount; line++) {
+                var lineInfo = textInfo.lineInfo[line];
+                for (var i = lineInfo.firstCharacterIndex; i <= lineInfo.lastCharacterIndex && i < textInfo.characterCount; i++) {
+                    if (textInfo.characterInfo[i].isVisible) {
+                        inkTop = Mathf.Max(inkTop, textInfo.characterInfo[i].topLeft.y);
+                        inkBottom = Mathf.Min(inkBottom, textInfo.characterInfo[i].bottomLeft.y);
+                    }
+                }
+            }
+            if (inkTop == float.MinValue) {
+                text.margin = Vector4.zero;
+                return boxHeight;
+            }
+            var boxTop = text.rectTransform.rect.yMax;
+            var topGap = Mathf.Max(0f, boxTop - inkTop);
+            var bottomGap = Mathf.Max(0f, inkBottom - (boxTop - boxHeight));
+            text.margin = new Vector4(0f, -topGap, 0f, -bottomGap);
+            return boxHeight - topGap - bottomGap;
+        }
+
+        /// <summary>
+        /// 画面の幅が中身より狭いと、はみ出した部分（長い曲名の右端など）が表示されないので、画面を中身に合わせて広げます。
+        /// </summary>
+        private void FitScreenToContent(ProfileEntity p)
+        {
+            if (this.InformationScreen == null || !this.InformationScreen) {
+                return;
+            }
+            var contentWidth = p.CoverSize + SONG_NAME_PAD_LEFT + p.SongNameWidth + SCREEN_CONTENT_MARGIN;
+            this.InformationScreen.ScreenSize = new Vector2(Mathf.Max(SCREEN_WIDTH, contentWidth), SCREEN_HEIGHT);
+
+            // 画面の範囲外を切り取るマスクがあると、画面を広げても切れたままになるので無効にする
+            foreach (var mask in this.InformationScreen.GetComponentsInChildren<RectMask2D>(true)) {
+                Logger.Debug($"Disable RectMask2D on {mask.gameObject.name}");
+                mask.enabled = false;
+            }
+            foreach (var mask in this.InformationScreen.GetComponentsInChildren<Mask>(true)) {
+                Logger.Debug($"Disable Mask on {mask.gameObject.name}");
+                mask.enabled = false;
+            }
+            Logger.Debug($"Screen size: {this.InformationScreen.ScreenSize}, content width: {contentWidth}");
+        }
+
+        private static LayoutElement GetOrAddLayoutElement(TextMeshProUGUI text)
+        {
+            var layoutElement = text.GetComponent<LayoutElement>();
+            if (layoutElement == null) {
+                layoutElement = text.gameObject.AddComponent<LayoutElement>();
+            }
+            return layoutElement;
+        }
+
+        /// <summary>
+        /// 1行テキストのテキスト欄を文字の上端から下端までに縮めます。空のテキストはレイアウトから外し、行間が二重にならないようにします。
+        /// </summary>
+        private IEnumerator FitTextToInk(TextMeshProUGUI text)
+        {
+            // バインディングでテキストが反映されるまで1フレーム待つ
+            yield return null;
+            if (text == null || !text) {
+                yield break;
+            }
+            var layoutElement = GetOrAddLayoutElement(text);
+            layoutElement.ignoreLayout = string.IsNullOrWhiteSpace(text.text);
+            text.alignment = TextAlignmentOptions.TopLeft;
+            // 幅が確定する前だと省略で文字が消えて測れないので、省略せずに測る
+            var overflowMode = text.overflowMode;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.margin = Vector4.zero;
+            text.ForceMeshUpdate();
+            var height = FitBoxToInk(text, text.preferredHeight, 1);
+            text.overflowMode = overflowMode;
+            Logger.Debug($"Text layout: '{text.text}', height={height}, margin={text.margin}");
+            layoutElement.preferredHeight = height;
+            text.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            LayoutRebuilder.MarkLayoutForRebuild(text.rectTransform);
+        }
+
+        /// <summary>
+        /// 曲名をテキスト欄の幅で折り返し、最大2行に制限します。収まらない場合は2行目の末尾が「...」になります。
+        /// </summary>
+        private IEnumerator LimitSongNameLines()
+        {
+            // バインディングでテキストが反映されるまで1フレーム待つ
+            yield return null;
+            if (this._songNameText == null || !this._songNameText) {
+                yield break;
+            }
+            // 幅を固定しないとテキストが曲名の長さまで広がり、折り返しも省略も起きない
+            var width = this.TextSpaceWidth - SONG_NAME_PAD_LEFT;
+            if (width <= 0f) {
+                yield break;
+            }
+            var layoutElement = GetOrAddLayoutElement(this._songNameText);
+            var rectTransform = this._songNameText.rectTransform;
+            layoutElement.preferredWidth = width;
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+
+            this._songNameText.lineSpacing = this._profile?.SongNameLineSpacing ?? -25f;
+            this._songNameText.alignment = TextAlignmentOptions.TopLeft;
+
+            // 省略せずに全行を配置して行数と行送りを取得する
+            this._songNameText.overflowMode = TextOverflowModes.Overflow;
+            this._songNameText.margin = Vector4.zero;
+            this._songNameText.ForceMeshUpdate();
+            var textInfo = this._songNameText.textInfo;
+            var boxHeight = this._songNameText.preferredHeight;
+            if (textInfo.lineCount > SONG_NAME_MAX_LINES) {
+                var lineAdvance = textInfo.lineInfo[0].baseline - textInfo.lineInfo[1].baseline;
+                // 余分な行の分だけ高さを削る。誤差で2行目が消えないようにわずかに余裕を持たせる
+                boxHeight -= ((textInfo.lineCount - SONG_NAME_MAX_LINES) * lineAdvance) - 0.5f;
+            }
+            // 文字の上端がカバー画像の上端に揃い、下の行との間隔も他の行と同じになる
+            var height = FitBoxToInk(this._songNameText, boxHeight, SONG_NAME_MAX_LINES);
+            Logger.Debug($"Song name layout: width={width}, lines={textInfo.lineCount}, height={height}, margin={this._songNameText.margin}");
+            layoutElement.preferredHeight = height;
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            this._songNameText.overflowMode = TextOverflowModes.Ellipsis;
+            LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
         }
 
         private void OnProfile_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -1057,6 +1403,14 @@ namespace BeatmapInformation.Views
         private PauseController _pauseController;
         [UIComponent("cover")]
         private readonly ImageView _cover;
+        [UIComponent("song-name")]
+        private readonly TextMeshProUGUI _songNameText;
+        [UIComponent("song-sub-name")]
+        private readonly TextMeshProUGUI _songSubNameText;
+        [UIComponent("song-artist")]
+        private readonly TextMeshProUGUI _songArtistText;
+        [UIComponent("song-author")]
+        private readonly TextMeshProUGUI _songAuthorText;
         [UIComponent("songtime-ring")]
         private readonly ImageView _songtimeRing;
         private VRPointer _pointer;
@@ -1072,6 +1426,13 @@ namespace BeatmapInformation.Views
         private static readonly object _lockObject = new object();
         private int SortinglayerOrder;
         public const int UI_SORTING_ORDER = 31;
+        private const int SONG_NAME_MAX_LINES = 2;
+        /// <summary>MultiViewManager で作る画面の大きさと合わせること</summary>
+        private const float SCREEN_WIDTH = 200f;
+        private const float SCREEN_HEIGHT = 120f;
+        private const float SCREEN_CONTENT_MARGIN = 10f;
+        /// <summary>テキスト欄の pad-left (bsml) と合わせること</summary>
+        private const float SONG_NAME_PAD_LEFT = 3f;
         /// <summary>プロファイル を取得、設定</summary>
         private ProfileEntity _profile;
         private BeatmapKey _beatmapKey;
@@ -1084,6 +1445,7 @@ namespace BeatmapInformation.Views
         private bool _isUpdateSongName = true;
         private bool _isUpdateSongSubName = true;
         private bool _isUpdateSongKey = true;
+        private bool _isUpdateSongArtist = true;
         private bool _isUpdateSongAuthorName = true;
         private bool _isUpdateDifficurity = true;
         private bool _isUpdateScore = true;

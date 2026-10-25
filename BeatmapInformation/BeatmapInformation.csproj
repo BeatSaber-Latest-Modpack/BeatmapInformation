@@ -247,4 +247,10 @@
     <EmbeddedResource Include="Icon\unlock.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Runs after the release artifact is assembled but before copying to the game, so existing user profiles are never overwritten. -->
+  <Target Name="KeepExistingProfiles" BeforeTargets="BSMT_CopyToPlugins">
+    <ItemGroup>
+      <OutputCopy Remove="@(OutputCopy)" Condition="$([System.String]::Copy('%(OutputCopy.OutputPath)').StartsWith('UserData')) AND Exists('$(BeatSaberDir)\%(OutputCopy.OutputPath)')" />
+    </ItemGroup>
+  </Target>
 </Project>

@@ -31,6 +31,10 @@ namespace BeatmapInformation.Models
             }
             builder.Clear();
             builder.Append(target);
+            if (string.IsNullOrWhiteSpace(this.SongAuthorName)) {
+                // 作者名が無い譜面で「 - 曲名」と表示されないようにする
+                builder.Replace($"{SONG_AUTHOR_NAME} - ", "");
+            }
             return builder
                 .Replace(SONG_NAME, this.SongName)
                 .Replace(SONG_SUB_NAME, this.SongSubName)

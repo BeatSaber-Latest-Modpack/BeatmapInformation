@@ -37,14 +37,20 @@ namespace BeatmapInformation.Models
         public bool CoverVisible { get => this._coverVisible; set => this.SetProperty(ref this._coverVisible, value); }
         private float _coverPivotPos = 0.75f;
         public float CoverPivotPos { get => this._coverPivotPos; set => this.SetProperty(ref this._coverPivotPos, value); }
-        private float _coverAlpha = 0.75f;
+        private float _coverAlpha = 1f;
         public float CoverAlpha { get => this._coverAlpha; set => this.SetProperty(ref this._coverAlpha, value); }
         private float _coverSize = 40f;
         public float CoverSize { get => this._coverSize; set => this.SetProperty(ref this._coverSize, value); }
         private float _songNameFontSize = 13;
         public float SongNameFontSize { get => this._songNameFontSize; set => this.SetProperty(ref this._songNameFontSize, value); }
+        private float _songNameWidth = 190f;
+        public float SongNameWidth { get => this._songNameWidth; set => this.SetProperty(ref this._songNameWidth, value); }
+        private float _songNameLineSpacing = -25f;
+        public float SongNameLineSpacing { get => this._songNameLineSpacing; set => this.SetProperty(ref this._songNameLineSpacing, value); }
         private float _songSubNameFontSize = 5;
         public float SongSubNameFontSize { get => this._songSubNameFontSize; set => this.SetProperty(ref this._songSubNameFontSize, value); }
+        private float _songArtistFontSize = 5;
+        public float SongArtistFontSize { get => this._songArtistFontSize; set => this.SetProperty(ref this._songArtistFontSize, value); }
         private float _songAuthorNameFontSize = 5;
         public float SongAuthorNameFontSize { get => this._songAuthorNameFontSize; set => this.SetProperty(ref this._songAuthorNameFontSize, value); }
         private bool _songKeyVisible = false;
@@ -71,9 +77,9 @@ namespace BeatmapInformation.Models
         public float TextSpaceHeight { get => this._textSpaceHeight; set => this.SetProperty(ref this._textSpaceHeight, value); }
         private bool _difficulityLabelVisible = true;
         public bool DifficulityLabelVisible { get => this._difficulityLabelVisible; set => this.SetProperty(ref this._difficulityLabelVisible, value); }
-        private float _difficulityLabelFontSize = 5f;
+        private float _difficulityLabelFontSize = 6f;
         public float DifficulityLabelFontSize { get => this._difficulityLabelFontSize; set => this.SetProperty(ref this._difficulityLabelFontSize, value); }
-        private float _subTextSpacing = -1;
+        private float _subTextSpacing = 2;
         public float SubTextSpacing { get => this._subTextSpacing; set => this.SetProperty(ref this._subTextSpacing, value); }
         private float _scoreTextSpacing = -5;
         public float ScoreTextSpacing { get => this._scoreTextSpacing; set => this.SetProperty(ref this._scoreTextSpacing, value); }
@@ -110,11 +116,13 @@ namespace BeatmapInformation.Models
         public string SongNameFormat { get => this._songNameFormat; set => this.SetProperty(ref this._songNameFormat, value); }
         private string _songSubNameFormat = TextFormatter.SONG_SUB_NAME;
         public string SongSubNameFormat { get => this._songSubNameFormat; set => this.SetProperty(ref this._songSubNameFormat, value); }
-        private string _songAuthorNameFormat = $"<color=#888888>{TextFormatter.SONG_AUTHOR_NAME}[{TextFormatter.SONG_MAPPER_NAME}]</color>";
+        private string _songArtistFormat = TextFormatter.SONG_AUTHOR_NAME;
+        public string SongArtistFormat { get => this._songArtistFormat; set => this.SetProperty(ref this._songArtistFormat, value); }
+        private string _songAuthorNameFormat = TextFormatter.SONG_MAPPER_NAME;
         public string SongAuthorNameFormat { get => this._songAuthorNameFormat; set => this.SetProperty(ref this._songAuthorNameFormat, value); }
         private string _songKeyFormat = $"!bsr {TextFormatter.SONG_KEY}";
         public string SongKeyFormat { get => this._songKeyFormat; set => this.SetProperty(ref this._songKeyFormat, value); }
-        private string _difficurityFormat = $"<color=#000000>{TextFormatter.DIFFICURITY}</color>";
+        private string _difficurityFormat = TextFormatter.DIFFICURITY;
         public string DifficurityFormat { get => this._difficurityFormat; set => this.SetProperty(ref this._difficurityFormat, value); }
         private string _scoreFormat = TextFormatter.SCORE;
         public string ScoreFormat { get => this._scoreFormat; set => this.SetProperty(ref this._scoreFormat, value); }
@@ -124,6 +132,32 @@ namespace BeatmapInformation.Models
         public string AccFormat { get => this._accFormat; set => this.SetProperty(ref this._accFormat, value); }
         private string _rankFormat = TextFormatter.RANK;
         public string RankFormat { get => this._rankFormat; set => this.SetProperty(ref this._rankFormat, value); }
+        private string _songNameColor = "#FFFFFFFF";
+        public string SongNameColor { get => this._songNameColor; set => this.SetProperty(ref this._songNameColor, value); }
+        private string _songSubNameColor = "#FFFFFFFF";
+        public string SongSubNameColor { get => this._songSubNameColor; set => this.SetProperty(ref this._songSubNameColor, value); }
+        private string _songArtistColor = "#888888FF";
+        public string SongArtistColor { get => this._songArtistColor; set => this.SetProperty(ref this._songArtistColor, value); }
+        private string _songAuthorNameColor = "#888888FF";
+        public string SongAuthorNameColor { get => this._songAuthorNameColor; set => this.SetProperty(ref this._songAuthorNameColor, value); }
+        private string _songKeyColor = "#FFFFFFFF";
+        public string SongKeyColor { get => this._songKeyColor; set => this.SetProperty(ref this._songKeyColor, value); }
+        private string _difficurityColor = "#000000FF";
+        public string DifficurityColor { get => this._difficurityColor; set => this.SetProperty(ref this._difficurityColor, value); }
+        private string _difficurityBackgroundColor = "#FFFFFFFF";
+        public string DifficurityBackgroundColor { get => this._difficurityBackgroundColor; set => this.SetProperty(ref this._difficurityBackgroundColor, value); }
+        private string _songTimeTextColor = "#FFFFFFFF";
+        public string SongTimeTextColor { get => this._songTimeTextColor; set => this.SetProperty(ref this._songTimeTextColor, value); }
+        private string _songTimeRingColor = "#FFFFFFFF";
+        public string SongTimeRingColor { get => this._songTimeRingColor; set => this.SetProperty(ref this._songTimeRingColor, value); }
+        private string _scoreColor = "#FFFFFFFF";
+        public string ScoreColor { get => this._scoreColor; set => this.SetProperty(ref this._scoreColor, value); }
+        private string _comboColor = "#FFFFFFFF";
+        public string ComboColor { get => this._comboColor; set => this.SetProperty(ref this._comboColor, value); }
+        private string _accColor = "#FFFFFFFF";
+        public string AccColor { get => this._accColor; set => this.SetProperty(ref this._accColor, value); }
+        private string _rankColor = "#FFFFFFFF";
+        public string RankColor { get => this._rankColor; set => this.SetProperty(ref this._rankColor, value); }
         private string _filePath = "";
         [JsonIgnore]
         public string FilePath { get => this._filePath; set => this.SetProperty(ref this._filePath, value); }
@@ -169,6 +203,7 @@ namespace BeatmapInformation.Models
                 try {
                     var profileJson = File.ReadAllText(this.FilePath);
                     var profile = JsonConvert.DeserializeObject<ProfileEntity>(profileJson);
+                    MigrateLegacyColorFormat(profile);
                     this.CopyFrom(profile);
                 }
                 catch (Exception e) {
@@ -204,6 +239,25 @@ namespace BeatmapInformation.Models
             this.Load();
         }
 
+        /// <summary>
+        /// 旧デフォルトのフォーマットに埋め込まれた color タグは文字色設定を上書きしてしまうので、色設定へ移し替えます。
+        /// </summary>
+        private static void MigrateLegacyColorFormat(ProfileEntity profile)
+        {
+            if (profile.SongAuthorNameFormat == s_legacySongAuthorNameFormat) {
+                profile.SongAuthorNameFormat = s_artistMapperFormat;
+                profile.SongAuthorNameColor = "#888888FF";
+            }
+            // 以前のデフォルトは作者名とマッパー名の間に空白が無かった
+            if (profile.SongAuthorNameFormat == s_noSpaceSongAuthorNameFormat) {
+                profile.SongAuthorNameFormat = s_artistMapperFormat;
+            }
+            if (profile.DifficurityFormat == s_legacyDifficurityFormat) {
+                profile.DifficurityFormat = TextFormatter.DIFFICURITY;
+                profile.DifficurityColor = "#000000FF";
+            }
+        }
+
         private void CopyFrom(ProfileEntity entity)
         {
             foreach (var prop in typeof(ProfileEntity).GetProperties(BindingFlags.Public | BindingFlags.Instance)) {
@@ -218,6 +272,10 @@ namespace BeatmapInformation.Models
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
         #region // メンバ変数
         private static readonly object s_lockObj = new object();
+        private static readonly string s_artistMapperFormat = $"{TextFormatter.SONG_AUTHOR_NAME} [{TextFormatter.SONG_MAPPER_NAME}]";
+        private static readonly string s_noSpaceSongAuthorNameFormat = $"{TextFormatter.SONG_AUTHOR_NAME}[{TextFormatter.SONG_MAPPER_NAME}]";
+        private static readonly string s_legacySongAuthorNameFormat = $"<color=#888888>{TextFormatter.SONG_AUTHOR_NAME}[{TextFormatter.SONG_MAPPER_NAME}]</color>";
+        private static readonly string s_legacyDifficurityFormat = $"<color=#000000>{TextFormatter.DIFFICURITY}</color>";
         private FileSystemWatcher _profileWatcher;
         private bool _disposedValue;
         private const NotifyFilters s_all = NotifyFilters.Attributes

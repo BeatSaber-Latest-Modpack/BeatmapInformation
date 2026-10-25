@@ -5,34 +5,38 @@
     </horizontal>
   </background>
   <horizontal horizontal-fit='PreferredSize' anchor-min-x='~text-ancher-min-x' anchor-max-x='~text-ancher-max-x' anchor-min-y='~text-ancher-min-y' anchor-max-y='~text-ancher-max-y' child-align='MiddleLeft' pivot-x='0.1'>
-    <vertical horizontal-fit='PreferredSize' vertical-fit='Unconstrained' child-align='MiddleLeft'>
-      <horizontal pivot-y='~cover-pivot' preferred-height='~cover-size' horizontal-fit='PreferredSize' child-align='MiddleLeft'>
-        <image id='cover' preserve-aspect='true' preferred-width='~cover-size' active='~cover-visible'></image>
-        <image id='songtime-ring' preserve-aspect='true' active='~songtime-visible' ignore-layout='true'>
-          <text text='~songtime-text' font-size='~songtime-fontsize' active='~songtime-visible' align='Midline'></text>
-        </image>
-      </horizontal>
-    </vertical>
-    <vertical pad-bottom='10' pad-top='10' pad-left='3' preferred-width='~text-width' preferred-height='~text-height'>
-      <vertical vertical-fit='PreferredSize' pivot-x='0'>
-        <text text='~song-name' font-size='~song-name-fontsize' overflow-mode='Ellipsis' word-wrapping='false'></text>
-      </vertical>
-      <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~sub-text-spacing' child-expand-height='false'>
-        <text text='~song-sub-name' font-size='~song-sub-name-fontsize' overflow-mode='Ellipsis' word-wrapping='false'></text>
-        <text text='~song-key' font-size='~song-key-font-size' active='~song-key-visible' word-wrapping='false'></text>
-        <text text='~song-author' font-size='~song-author-fontsize' overflow-mode='Ellipsis' word-wrapping='false'></text>
-        <vertical bg-color='white' background='panel-top' horizontal-fit='PreferredSize' pad-left='2' pad-right='2' spacing='3' child-align='MiddleLeft' pivot-x ='0' active='~difficulity-label-visible' vertical-fit='PreferredSize'>
-          <text text='~difficulity' font-size='~difficulity-fontsize' overflow-mode='Ellipsis' word-wrapping='false' color='black' align='Midline'></text>
+    <!-- Columns are top-aligned so the song name lines up with the top of the cover -->
+    <horizontal child-align='UpperLeft' child-expand-height='false' child-expand-width='false'>
+      <!-- Left column: cover, then BSR key and difficulty centered under it -->
+      <vertical preferred-width='~cover-size' child-align='UpperCenter' child-expand-height='false' child-expand-width='false' spacing='~sub-text-spacing'>
+        <horizontal preferred-height='~cover-size' horizontal-fit='PreferredSize' child-align='MiddleLeft'>
+          <image id='cover' preserve-aspect='true' preferred-width='~cover-size' active='~cover-visible'></image>
+          <image id='songtime-ring' image-color='~songtime-ring-color' preserve-aspect='true' active='~songtime-visible' ignore-layout='true'>
+            <text text='~songtime-text' font-size='~songtime-fontsize' font-color='~songtime-text-color' active='~songtime-visible' align='Midline'></text>
+          </image>
+        </horizontal>
+        <text text='~song-key' font-size='~song-key-font-size' font-color='~song-key-color' active='~song-key-visible' word-wrapping='false' align='Center'></text>
+        <vertical bg-color='~difficulity-bg-color' background='panel-top' horizontal-fit='PreferredSize' pad-left='2' pad-right='2' spacing='3' child-align='MiddleCenter' active='~difficulity-label-visible' vertical-fit='PreferredSize'>
+          <text text='~difficulity' font-size='~difficulity-fontsize' overflow-mode='Ellipsis' word-wrapping='false' font-color='~difficulity-color' align='Midline'></text>
         </vertical>
       </vertical>
-      <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~score-text-spacing'>
-        <text text='~combo' font-size='~combo-fontsize' active='~combo-visible'></text>
-        <text text='~score' font-size='~score-fontsize' active='~score-visible'></text>
+      <!-- Right column: song name, sub name, artist and mapper, then score information -->
+      <vertical pad-left='3' preferred-width='~text-width' preferred-height='~text-height' child-align='UpperLeft' child-expand-height='false'>
+        <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~sub-text-spacing' child-expand-height='false'>
+          <text id='song-name' text='~song-name' font-size='~song-name-fontsize' font-color='~song-name-color' overflow-mode='Ellipsis' word-wrapping='true'></text>
+          <text id='song-sub-name' text='~song-sub-name' font-size='~song-sub-name-fontsize' font-color='~song-sub-name-color' overflow-mode='Ellipsis' word-wrapping='false'></text>
+          <text id='song-artist' text='~song-artist' font-size='~song-artist-fontsize' font-color='~song-artist-color' overflow-mode='Ellipsis' word-wrapping='false'></text>
+          <text id='song-author' text='~song-author' font-size='~song-author-fontsize' font-color='~song-author-color' overflow-mode='Ellipsis' word-wrapping='false'></text>
+        </vertical>
+        <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~score-text-spacing'>
+          <text text='~combo' font-size='~combo-fontsize' font-color='~combo-color' active='~combo-visible'></text>
+          <text text='~score' font-size='~score-fontsize' font-color='~score-color' active='~score-visible'></text>
+        </vertical>
+        <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~rank-text-spacing'>
+          <text text='~seido' font-size='~seido-fontsize' font-color='~seido-color' active='~seido-visible'></text>
+          <text text='~rank' font-size='~rank-fontsize' font-color='~rank-color' active='~rank-visible'></text>
+        </vertical>
       </vertical>
-      <vertical horizontal-fit='Unconstrained' vertical-fit='PreferredSize' spacing='~rank-text-spacing'>
-        <text text='~seido' font-size='~seido-fontsize' active='~seido-visible'></text>
-        <text text='~rank' font-size='~rank-fontsize' active='~rank-visible'></text>
-      </vertical>
-    </vertical>
+    </horizontal>
   </horizontal>
 </bg>

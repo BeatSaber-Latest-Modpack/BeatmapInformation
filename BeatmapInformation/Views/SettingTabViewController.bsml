@@ -1,7 +1,7 @@
 ﻿<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
   <vertical>
     <page-button event-click="profiles-list#PageUp" direction='Up'></page-button>
-    <custom-list id='profiles-list' data='profiles' clickable-cells='false' preferred-width='120' preferred-height='60'>
+    <custom-list id='profiles-list' data='profiles' clickable-cells='false' preferred-width='120' preferred-height='40'>
       <horizontal horizontal-fit ='Unconstrained' vertical-fit='Unconstrained'>
         <vertical preferred-width='80'>
           <text text='~profile-name' word-wrapping='false' align='Left'></text>
@@ -15,6 +15,88 @@
       </horizontal>
     </custom-list>
     <page-button event-click="profiles-list#PageDown" direction='Down'></page-button>
-    <button on-click='reload'></button>
+    <horizontal preferred-width='120' spacing='2'>
+      <dropdown-list-setting id='profile-dropdown' text='Profile' value='selected-profile-name' choices='profile-names' apply-on-change='true'></dropdown-list-setting>
+      <button text='Edit settings' on-click='edit-selected' preferred-width='30'></button>
+    </horizontal>
+    <button text='Reload' on-click='reload'></button>
   </vertical>
+  <modal show-event='show-settings' hide-event='hide-settings' size-delta-x='145' size-delta-y='100' move-to-center='true' click-off-closes='false'>
+    <vertical horizontal-fit='Unconstrained' vertical-fit='Unconstrained' pad='2' spacing='1'>
+      <text text='~editing-profile-name' align='Center' font-size='5' word-wrapping='false'></text>
+      <tab-selector tab-tag='bmi-settings-tabs'></tab-selector>
+      <vertical preferred-width='135' preferred-height='70'>
+        <tab tags='bmi-settings-tabs' tab-name='Layout'>
+          <vertical vertical-fit='PreferredSize' child-align='UpperCenter'>
+            <slider-setting text='Position X' value='screen-pos-x' min='-5' max='5' increment='0.01' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Position Y' value='screen-pos-y' min='-1' max='5' increment='0.01' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Position Z' value='screen-pos-z' min='-5' max='5' increment='0.01' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Cover opacity' value='cover-alpha' min='0' max='1' increment='0.05' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Title width' value='song-name-width' min='80' max='300' increment='5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <button text='Reset position' on-click='reset-position'></button>
+          </vertical>
+        </tab>
+        <tab tags='bmi-settings-tabs' tab-name='Song text'>
+          <vertical vertical-fit='PreferredSize' child-align='UpperCenter'>
+            <slider-setting text='Title size' value='song-name-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Subtitle size' value='song-sub-name-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Artist size' value='song-artist-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Mapper size' value='song-author-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Difficulty size' value='difficulity-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='BSR key size' value='song-key-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Line gap' value='sub-text-spacing' min='-5' max='10' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Title line spacing' value='song-name-line-spacing' min='-60' max='20' increment='1' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+          </vertical>
+        </tab>
+        <tab tags='bmi-settings-tabs' tab-name='HUD text'>
+          <vertical vertical-fit='PreferredSize' child-align='UpperCenter'>
+            <slider-setting text='Time size' value='songtime-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Combo size' value='combo-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Score size' value='score-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Accuracy size' value='acc-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+            <slider-setting text='Rank size' value='rank-font-size' min='1' max='30' increment='0.5' show-buttons='true' apply-on-change='true' get-event='refresh-settings'></slider-setting>
+          </vertical>
+        </tab>
+        <tab tags='bmi-settings-tabs' tab-name='Visibility'>
+          <horizontal child-align='UpperCenter'>
+            <vertical preferred-width='50' vertical-fit='PreferredSize' child-align='UpperCenter'>
+              <bool-setting text='Combo' value='combo-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Score' value='score-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Accuracy' value='acc-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Rank' value='rank-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+            </vertical>
+            <vertical preferred-width='50' vertical-fit='PreferredSize' child-align='UpperCenter'>
+              <bool-setting text='Cover' value='cover-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Song time' value='songtime-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Difficulty' value='difficulity-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='BSR key' value='song-key-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+              <bool-setting text='Audio spectrum' value='audio-spectrum-visible' apply-on-change='true' get-event='refresh-settings'></bool-setting>
+            </vertical>
+          </horizontal>
+        </tab>
+        <tab tags='bmi-settings-tabs' tab-name='Song colors'>
+          <vertical vertical-fit='PreferredSize' child-align='UpperCenter'>
+            <color-setting text='Title' value='song-name-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Subtitle' value='song-sub-name-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Artist' value='song-artist-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Mapper' value='song-author-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='BSR key' value='song-key-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Difficulty text' value='difficulity-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Difficulty background' value='difficulity-bg-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+          </vertical>
+        </tab>
+        <tab tags='bmi-settings-tabs' tab-name='HUD colors'>
+          <vertical vertical-fit='PreferredSize' child-align='UpperCenter'>
+            <color-setting text='Time text' value='songtime-text-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Time circle' value='songtime-ring-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Combo' value='combo-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Score' value='score-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Accuracy' value='acc-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+            <color-setting text='Rank' value='rank-color' apply-on-change='true' get-event='refresh-settings'></color-setting>
+          </vertical>
+        </tab>
+      </vertical>
+      <button text='Close' on-click='close-settings'></button>
+    </vertical>
+  </modal>
 </bg>
