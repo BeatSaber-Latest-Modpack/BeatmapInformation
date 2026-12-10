@@ -872,8 +872,18 @@ namespace BeatmapInformation.Views
         /// <returns></returns>
         private IEnumerator SetCover(Sprite beatmapCover)
         {
-            yield return new WaitWhile(() => this._cover == null || !this._cover);
-            this._cover.sprite = beatmapCover;
+            // This runs on MainThreadInvoker, which outlives the view: stop waiting once the view is destroyed
+            yield return new WaitWhile(() => this != null && (this._cover == null || !this._cover));
+            if (this == null || this._cover == null) {
+                yield break;
+            }
+            try {
+                this._cover.sprite = beatmapCover;
+            }
+            catch (Exception e) when (e is NullReferenceException || e is MissingReferenceException) {
+                // The cover image is being destroyed together with the view (level quit)
+                yield break;
+            }
             if (this._profile != null) {
                 this._cover.color = new Color(this._cover.color.r, this._cover.color.g, this._cover.color.b, this._profile.CoverAlpha);
             }
@@ -1195,8 +1205,12 @@ namespace BeatmapInformation.Views
 
         private IEnumerator InitializeCorutinen()
         {
-            var wait = new WaitWhile(() => !this._initialized || this._profile == null || this.InformationScreen == null);
+            // This runs on MainThreadInvoker, which outlives the view: stop waiting once the view is destroyed
+            var wait = new WaitWhile(() => this != null && (!this._initialized || this._profile == null || this.InformationScreen == null));
             yield return wait;
+            if (this == null || this.InformationScreen == null) {
+                yield break;
+            }
             lock (_lockObject) {
                 this.SetConfigValue(this._profile);
                 this.InformationScreen.transform.rotation = Quaternion.Euler(this._profile.ScreenRotX, this._profile.ScreenRotY, this._profile.ScreenRotZ);
