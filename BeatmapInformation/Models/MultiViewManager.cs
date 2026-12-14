@@ -48,6 +48,10 @@ namespace BeatmapInformation.Models
                     }
                 }
                 await view.InitializeAsync(token, profile);
+                // The game scene can be torn down (level quit/restart) while initialization is awaiting
+                if (token.IsCancellationRequested || view == null) {
+                    return;
+                }
                 view.gameObject.SetActive(true);
             }
         }
