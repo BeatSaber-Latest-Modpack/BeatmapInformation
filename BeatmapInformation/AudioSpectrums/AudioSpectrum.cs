@@ -90,7 +90,8 @@ namespace BeatmapInformation.AudioSpectrums
             }
             bt = value;
             var bandCount = middleFrequenciesForBands[(int)bt].Length;
-            if (this.levels.Length != bandCount) {
+            // Awake doesn't run when the component is added to an inactive object (e.g. while the game scene is being torn down)
+            if (this.levels == null || this.levels.Length != bandCount) {
                 this.levels = new float[bandCount];
                 this.peakLevels = new float[bandCount];
                 this.meanLevels = new float[bandCount];
