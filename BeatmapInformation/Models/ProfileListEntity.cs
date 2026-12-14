@@ -64,15 +64,25 @@ namespace BeatmapInformation.Models
         [UIAction("#post-parse")]
         public void PostParse()
         {
-            this._button.sprite = this.LockPosition ? LockIconLoader.Lock : LockIconLoader.UnLock;
+            this.UpdateLockIcon();
         }
 
         [UIAction("lock-click")]
         public void ChangeLock()
         {
             this.LockPosition = !this.LockPosition;
-            this._button.sprite = this.LockPosition ? LockIconLoader.Lock : LockIconLoader.UnLock;
+            this.UpdateLockIcon();
             this.Save();
+        }
+
+        private async void UpdateLockIcon()
+        {
+            var isLocked = this.LockPosition;
+            var sprite = await (isLocked ? LockIconLoader.GetLockAsync() : LockIconLoader.GetUnLockAsync());
+            // Ignore stale results if the lock state changed while the icon was loading.
+            if (this._button != null && isLocked == this.LockPosition) {
+                this._button.sprite = sprite;
+            }
         }
 
         protected override void OnPropertyChanged(PropertyChangedEventArgs e)

@@ -1,13 +1,8 @@
 ﻿using BeatSaberMarkupLanguage;
-using IPA.Loader.Features;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace BeatmapInformation.Models
 {
@@ -16,33 +11,38 @@ namespace BeatmapInformation.Models
         public const string LOCK_PATH = "BeatmapInformation.Icon.lock.png";
         public const string UNLOCK_PATH = "BeatmapInformation.Icon.unlock.png";
 
-        public static Sprite Lock { get; private set; }
-        public static Sprite UnLock { get; private set; }
-        static LockIconLoader()
+        private static Task<Sprite> s_lock;
+        private static Task<Sprite> s_unLock;
+
+        public static Task<Sprite> GetLockAsync()
         {
-            LoadIcon();
+            if (s_lock == null) {
+                s_lock = LoadIconAsync(LOCK_PATH);
+            }
+            return s_lock;
         }
 
-        private static void LoadIcon()
+        public static Task<Sprite> GetUnLockAsync()
+        {
+            if (s_unLock == null) {
+                s_unLock = LoadIconAsync(UNLOCK_PATH);
+            }
+            return s_unLock;
+        }
+
+        private static async Task<Sprite> LoadIconAsync(string path)
         {
             try {
                 var asm = Assembly.GetExecutingAssembly();
-                var lockPngStream = asm.GetManifestResourceStream(LOCK_PATH);
-                using (lockPngStream) {
-                    var data = new byte[lockPngStream.Length];
-                    lockPngStream.Read(data, 0, data.Length);
-                    Lock = Utilities.LoadSpriteRaw(data);
-                }
-
-                var unLockPngStream = asm.GetManifestResourceStream(UNLOCK_PATH);
-                using (unLockPngStream) {
-                    var data = new byte[unLockPngStream.Length];
-                    unLockPngStream.Read(data, 0, data.Length);
-                    UnLock = Utilities.LoadSpriteRaw(data); ;
+                using (var stream = asm.GetManifestResourceStream(path)) {
+                    var data = new byte[stream.Length];
+                    stream.Read(data, 0, data.Length);
+                    return await Utilities.LoadSpriteAsync(data, 100f);
                 }
             }
             catch (Exception e) {
                 Plugin.Log.Error(e);
+                return null;
             }
         }
     }
